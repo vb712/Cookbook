@@ -27,13 +27,14 @@ class DashboardController extends Controller
         $weekStart = Carbon::now()->startOfWeek()->toDateString();
         $weeklyPlan = $user->mealPlans()->where('week_start', $weekStart)->first();
 
-        $nutrition       = ['calories' => 0, 'protein' => 0, 'carbs' => 0, 'fat' => 0];
-        $plannedMeals    = 0;
-        $hasWeeklyPlan   = false;
+        $nutrition        = ['calories' => 0, 'protein' => 0, 'carbs' => 0, 'fat' => 0];
+        $plannedMeals     = 0;
+        $hasWeeklyPlan    = false;
+        $cuisineBreakdown = collect();
 
         if ($weeklyPlan) {
-            $items = $weeklyPlan->items()->with('recipe:id,calories,protein,carbs,fat')->get();
-            $plannedMeals = $items->count();
+            $items = $weeklyPlan->items()->with('recipe:id,cuisine,calories,protein,carbs,fat')->get();
+            $plannedMeals  = $items->count();
             $hasWeeklyPlan = $plannedMeals > 0;
             foreach ($items as $item) {
                 if (!$item->recipe) continue;
@@ -42,11 +43,23 @@ class DashboardController extends Controller
                 $nutrition['carbs']    += $item->recipe->carbs;
                 $nutrition['fat']      += $item->recipe->fat;
             }
+
+            // Cuisine distribution across the planned meals (top 5)
+            if ($plannedMeals > 0) {
+                $cuisineBreakdown = $items
+                    ->groupBy(fn($i) => $i->recipe?->cuisine ?: 'Other')
+                    ->map(fn($group) => [
+                        'count'      => $group->count(),
+                        'percentage' => (int) round(($group->count() / $plannedMeals) * 100),
+                    ])
+                    ->sortByDesc('count')
+                    ->take(5);
+            }
         }
 
         return view('dashboard', compact(
             'user', 'favCount', 'planCount', 'recentFavorites', 'recommended',
-            'nutrition', 'plannedMeals', 'hasWeeklyPlan'
+            'nutrition', 'plannedMeals', 'hasWeeklyPlan', 'cuisineBreakdown'
         ));
     }
 }

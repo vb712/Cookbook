@@ -78,13 +78,41 @@
                     <div>
                         <img src="/img/icons/doodle/calendar.svg" alt="" class="w-8 h-8 invert" aria-hidden="true">
                         <h3 class="font-display font-bold text-xl mt-2">This week</h3>
-                        <p class="text-sm text-cream/80 mt-1">{{ $planCount }} meal {{ Str::plural('plan', $planCount) }}</p>
+                        <p class="text-sm text-cream/80 mt-1">
+                            @if($hasWeeklyPlan)
+                                {{ $plannedMeals }} {{ Str::plural('meal', $plannedMeals) }} planned
+                                @if($cuisineBreakdown->count())
+                                    · {{ $cuisineBreakdown->count() }} {{ Str::plural('cuisine', $cuisineBreakdown->count()) }}
+                                @endif
+                            @else
+                                no meals planned yet
+                            @endif
+                        </p>
                     </div>
-                    <div class="grid grid-cols-7 gap-1 mt-4">
-                        @foreach(['M','T','W','T','F','S','S'] as $d)
-                            <div class="aspect-square rounded bg-cream/20 flex items-center justify-center text-xs font-bold">{{ $d }}</div>
-                        @endforeach
-                    </div>
+
+                    @if($hasWeeklyPlan)
+                        {{-- Cuisine breakdown bars (replaces the static day grid) --}}
+                        <div class="mt-4 space-y-2">
+                            @foreach($cuisineBreakdown as $cuisine => $stat)
+                                <div>
+                                    <div class="flex items-baseline justify-between text-xs leading-none mb-1">
+                                        <span class="font-medium truncate pr-2">{{ $cuisine }}</span>
+                                        <span class="font-display font-bold text-mustard text-sm shrink-0">{{ $stat['percentage'] }}%</span>
+                                    </div>
+                                    <div class="h-1.5 bg-cream/20 rounded-full overflow-hidden">
+                                        <div class="h-full bg-mustard rounded-full" style="width: {{ $stat['percentage'] }}%"></div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @else
+                        <div class="grid grid-cols-7 gap-1 mt-4">
+                            @foreach(['M','T','W','T','F','S','S'] as $d)
+                                <div class="aspect-square rounded bg-cream/20 flex items-center justify-center text-xs font-bold">{{ $d }}</div>
+                            @endforeach
+                        </div>
+                    @endif
+
                     <a href="{{ url('/planner') }}" class="mt-4 font-chip text-xs uppercase tracking-wider underline">Open planner →</a>
                 </div>
 

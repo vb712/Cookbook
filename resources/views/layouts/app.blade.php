@@ -29,11 +29,7 @@
                         <img src="/img/mascotCOOKBOOK.png" alt="" aria-hidden="true" class="h-12 w-12 rounded-full">
                         <span class="font-display text-2xl">CookBook</span>
                     </div>
-                    <p class="text-xs text-cream/60 max-w-md text-center sm:text-right">
-                        Food emoji by <a href="https://openmoji.org" class="underline">OpenMoji</a> —
-                        licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="underline">CC BY-SA 4.0</a>.
-                        Recipe data from <a href="https://themealdb.com" class="underline">TheMealDB</a>.
-                    </p>
+                    <x-credit-line class="max-w-md sm:text-right" />
                 </div>
             </footer>
         </div>

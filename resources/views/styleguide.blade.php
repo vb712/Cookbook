@@ -210,8 +210,8 @@
         </section>
 
         <footer class="text-center pt-12 pb-4">
-            <p class="font-doodle text-2xl text-espresso/70">end of styleguide · phase 2 complete</p>
-            <a href="{{ url('/') }}" class="font-chip text-sm uppercase tracking-widest text-tomato hover:underline mt-2 inline-block">← back to welcome</a>
+            <p class="font-doodle text-2xl text-espresso/70">that's the spice rack — now go cook something good</p>
+            <a href="{{ url('/') }}" class="font-chip text-sm uppercase tracking-widest text-tomato hover:underline mt-2 inline-block">← back to the kitchen</a>
         </footer>
     </div>
 </body>

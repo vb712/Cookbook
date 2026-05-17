@@ -248,12 +248,7 @@
             </div>
         </div>
 
-        <p class="text-xs text-cream/50 max-w-3xl mx-auto text-center mt-12 leading-relaxed">
-            Food emoji by <a href="https://openmoji.org" class="underline hover:text-mustard">OpenMoji</a> —
-            licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="underline hover:text-mustard">CC BY-SA 4.0</a>.
-            Recipe data from <a href="https://themealdb.com" class="underline hover:text-mustard">TheMealDB</a>.
-            Built with Laravel + Blade + Tailwind + Alpine.
-        </p>
+        <x-credit-line class="mt-12" />
     </footer>
 </body>
 </html>

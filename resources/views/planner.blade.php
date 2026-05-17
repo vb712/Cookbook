@@ -154,10 +154,7 @@
     </main>
 
     <footer class="bg-cocoa text-cream py-8 px-6 mt-12 -mb-px">
-        <p class="text-xs text-cream/60 max-w-3xl mx-auto text-center">
-            Recipe data from <a href="https://themealdb.com" class="underline hover:text-mustard">TheMealDB</a> ·
-            Food emoji by <a href="https://openmoji.org" class="underline hover:text-mustard">OpenMoji</a> · CC BY-SA 4.0
-        </p>
+        <x-credit-line />
     </footer>
 
     <script>

@@ -10,6 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class MealPlannerController extends Controller
 {
@@ -93,5 +94,45 @@ class MealPlannerController extends Controller
             $plan->items()->where('day', $data['day'])->where('meal_time', $data['meal_time'])->delete();
         }
         return response()->json(['ok' => true]);
+    }
+
+    /**
+     * Bulk-replace the current week's plan in one atomic transaction.
+     * Used by "Generate AI Plan" so persistence doesn't race against page navigation.
+     */
+    public function placeBulk(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'items'             => 'required|array|min:1|max:21',
+            'items.*.day'       => 'required|integer|between:0,6',
+            'items.*.meal_time' => 'required|in:breakfast,lunch,dinner',
+            'items.*.recipe_id' => 'required|exists:recipes,id',
+            'replace'           => 'sometimes|boolean',
+        ]);
+
+        $user = Auth::user();
+        $weekStart = Carbon::now()->startOfWeek();
+        $plan = MealPlan::firstOrCreate(
+            ['user_id' => $user->id, 'week_start' => $weekStart->toDateString()],
+        );
+
+        $replace = $data['replace'] ?? true;
+
+        $count = DB::transaction(function () use ($plan, $data, $replace) {
+            if ($replace) {
+                $plan->items()->delete();
+            }
+            $n = 0;
+            foreach ($data['items'] as $item) {
+                MealPlanItem::updateOrCreate(
+                    ['meal_plan_id' => $plan->id, 'day' => $item['day'], 'meal_time' => $item['meal_time']],
+                    ['recipe_id' => $item['recipe_id']],
+                );
+                $n++;
+            }
+            return $n;
+        });
+
+        return response()->json(['ok' => true, 'count' => $count]);
     }
 }

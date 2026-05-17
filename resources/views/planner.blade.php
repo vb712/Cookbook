@@ -167,6 +167,10 @@
                 },
                 async generateAI() {
                     this.aiLoading = true;
+                    // Warn the user if they try to navigate while we're saving
+                    const beforeUnload = (e) => { e.preventDefault(); e.returnValue = ''; };
+                    window.addEventListener('beforeunload', beforeUnload);
+
                     try {
                         const res = await fetch('/ai/meal-plan', {
                             method: 'POST',
@@ -174,31 +178,52 @@
                             body: JSON.stringify({ days: 7, calories: 2000, diet: 'balanced' }),
                         });
                         const data = await res.json();
-                        if (data && data.days) {
-                            // Match AI suggestions to existing recipes by title fuzzy match
-                            const newItems = [];
-                            data.days.forEach((d, idx) => {
-                                ['breakfast','lunch','dinner'].forEach(meal => {
-                                    const title = d.meals?.[meal]?.title;
-                                    if (!title) return;
-                                    const match = this.recipes.find(r => r.title.toLowerCase().includes(title.toLowerCase().split(' ')[0]))
-                                              ?? this.recipes[Math.floor(Math.random() * this.recipes.length)];
-                                    if (match) newItems.push({ day: idx, meal, recipe: match });
-                                });
+                        if (!data || !data.days) throw new Error('no plan returned');
+
+                        // Map AI titles to seeded recipes (fuzzy match on first word, fall back to unused random)
+                        const newItems = [];
+                        const used = new Set();
+                        data.days.forEach((d, idx) => {
+                            ['breakfast','lunch','dinner'].forEach(meal => {
+                                const title = d.meals?.[meal]?.title;
+                                if (!title) return;
+                                const firstWord = title.toLowerCase().split(' ')[0];
+                                const match = this.recipes.find(r => !used.has(r.id) && r.title.toLowerCase().includes(firstWord))
+                                          ?? this.recipes.find(r => !used.has(r.id))
+                                          ?? this.recipes[Math.floor(Math.random() * this.recipes.length)];
+                                if (match) {
+                                    used.add(match.id);
+                                    newItems.push({ day: idx, meal, recipe: match });
+                                }
                             });
-                            this.items = newItems;
-                            // Persist each
-                            for (const i of newItems) {
-                                await fetch('/planner/place', {
-                                    method: 'POST',
-                                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
-                                    body: JSON.stringify({ day: i.day, meal_time: i.meal, recipe_id: i.recipe.id }),
-                                });
-                            }
-                            this.showToast('AI plan ready');
-                        }
-                    } catch (e) { console.error(e); this.showToast('Try again?'); }
-                    this.aiLoading = false;
+                        });
+
+                        if (newItems.length === 0) throw new Error('no matches');
+
+                        // Optimistic UI: show the plan immediately
+                        this.items = newItems;
+                        this.showToast('Saving…');
+
+                        // Single atomic POST — replaces the whole week server-side in one transaction
+                        const saveRes = await fetch('/planner/place-bulk', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
+                            body: JSON.stringify({
+                                replace: true,
+                                items: newItems.map(i => ({ day: i.day, meal_time: i.meal, recipe_id: i.recipe.id })),
+                            }),
+                        });
+
+                        if (!saveRes.ok) throw new Error('save failed ' + saveRes.status);
+                        const saveData = await saveRes.json();
+                        this.showToast('AI plan saved (' + saveData.count + ' meals)');
+                    } catch (e) {
+                        console.error(e);
+                        this.showToast('Try again?');
+                    } finally {
+                        window.removeEventListener('beforeunload', beforeUnload);
+                        this.aiLoading = false;
+                    }
                 },
             }
         }

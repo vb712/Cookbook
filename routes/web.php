@@ -23,9 +23,10 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/recipes/{recipe}/favorite', [RecipeController::class, 'toggleFavorite'])->name('recipes.favorite');
 
-    Route::get('/planner',         [MealPlannerController::class, 'index'])->name('planner');
-    Route::post('/planner/place',  [MealPlannerController::class, 'place'])->name('planner.place');
-    Route::post('/planner/remove', [MealPlannerController::class, 'remove'])->name('planner.remove');
+    Route::get('/planner',             [MealPlannerController::class, 'index'])->name('planner');
+    Route::post('/planner/place',      [MealPlannerController::class, 'place'])->name('planner.place');
+    Route::post('/planner/place-bulk', [MealPlannerController::class, 'placeBulk'])->name('planner.place-bulk');
+    Route::post('/planner/remove',     [MealPlannerController::class, 'remove'])->name('planner.remove');
 
     Route::get('/favorites', FavoritesController::class)->name('favorites');
 

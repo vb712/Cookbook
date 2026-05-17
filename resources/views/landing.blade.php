@@ -12,11 +12,11 @@
     <x-floating-nav />
 
     {{-- HERO --}}
-    <section class="relative bg-wine text-cream pt-32 pb-12 overflow-hidden">
+    <section class="relative bg-wine text-cream pt-24 lg:pt-20 pb-12 overflow-hidden">
         <div class="absolute inset-0 bg-doodles opacity-[0.05] pointer-events-none"></div>
 
         <div class="relative max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="lg:col-span-6 text-center lg:text-left">
                 <p class="font-doodle text-3xl text-mustard mb-2">welcome to the new way to cook</p>
                 <h1 class="font-display font-black text-[14vw] sm:text-[10vw] lg:text-[5.5vw] leading-[0.9] tracking-tight">
                     COOK<br>
@@ -40,14 +40,14 @@
                 </div>
             </div>
 
-            <div class="lg:col-span-5 flex justify-center lg:justify-end">
-                <div class="relative lg:-mt-10 lg:translate-x-10">
+            <div class="lg:col-span-6 flex justify-center lg:justify-end">
+                <div class="relative lg:-mt-12 lg:translate-x-12">
                     <img src="/img/illustrations/Gemini_Generated_Image_4tkugf4tkugf4tku.png"
                          alt="Vintage pantry illustration with flour, eggs, sugar, and herbs"
-                         class="w-full max-w-md lg:max-w-2xl rounded-2xl border-2 border-cream/30 shadow-paper-lg"
+                         class="w-full max-w-md lg:max-w-none rounded-2xl border-2 border-cream/30 shadow-paper-lg"
                          style="transform: rotate(2deg);">
                     <img src="/img/doodles/squiggles/arrow-doodle.svg" alt=""
-                         class="absolute -bottom-16 -left-20 w-56 invert opacity-60 hidden lg:block" aria-hidden="true">
+                         class="absolute -bottom-20 -left-24 w-64 invert opacity-60 hidden lg:block" aria-hidden="true">
                 </div>
             </div>
         </div>

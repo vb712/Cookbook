@@ -14,7 +14,7 @@
             <p class="font-doodle text-2xl text-tomato">CookBook visual system</p>
             <h1 class="font-display font-black text-7xl sm:text-8xl tracking-tight text-wine">STYLEGUIDE</h1>
             <div class="flex justify-center"><x-squiggle-underline width="w-60" /></div>
-            <p class="text-espresso/80 max-w-2xl mx-auto">Every design token + component from DESIGN.md, live and clickable.</p>
+            <p class="text-espresso/80 max-w-2xl mx-auto">Every design token + component from our cooking :), live and clickable.</p>
         </header>
 
         {{-- Palette --}}

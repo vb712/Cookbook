@@ -12,13 +12,13 @@
     <x-floating-nav />
 
     {{-- HERO --}}
-    <section class="relative bg-wine text-cream pt-28 pb-12 overflow-hidden">
+    <section class="relative bg-wine text-cream pt-28 pb-6 overflow-hidden">
         <div class="absolute inset-0 bg-doodles opacity-[0.05] pointer-events-none"></div>
 
         <div class="relative max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-6 text-center lg:text-left">
                 <p class="font-doodle text-3xl text-mustard mb-2">welcome to the new way to cook</p>
-                <h1 class="font-display font-black text-[14vw] sm:text-[10vw] lg:text-[5.5vw] leading-[0.9] tracking-tight">
+                <h1 class="font-display font-black text-[14vw] sm:text-[10vw] lg:text-[5vw] leading-[0.85] tracking-tight">
                     COOK<br>
                     <span class="text-mustard">BETTER.</span><br>
                     PLAN<br>

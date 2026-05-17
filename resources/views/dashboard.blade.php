@@ -108,31 +108,31 @@
                 <div class="bg-rose text-ink rounded-2xl border-2 border-ink shadow-paper-sm p-5">
                     <div class="flex items-center gap-2 mb-3">
                         <img src="/img/icons/doodle/dumbbell.svg" alt="" class="w-7 h-7" aria-hidden="true">
-                        <h3 class="font-display font-bold text-lg">This week</h3>
+                        <h3 class="font-display font-bold text-lg">
+                            @if($hasWeeklyPlan)
+                                {{ $plannedMeals }} {{ Str::plural('meal', $plannedMeals) }} planned
+                            @else
+                                This week
+                            @endif
+                        </h3>
                     </div>
-                    <ul class="space-y-1 text-sm">
-                        <li class="flex justify-between"><span>Calories</span><span class="font-bold">{{ number_format($nutrition['calories']) }}</span></li>
-                        <li class="flex justify-between"><span>Protein</span><span class="font-bold">{{ $nutrition['protein'] }}g</span></li>
-                        <li class="flex justify-between"><span>Carbs</span><span class="font-bold">{{ $nutrition['carbs'] }}g</span></li>
-                        <li class="flex justify-between"><span>Fat</span><span class="font-bold">{{ $nutrition['fat'] }}g</span></li>
-                    </ul>
+                    @if($hasWeeklyPlan)
+                        <ul class="space-y-1 text-sm">
+                            <li class="flex justify-between"><span>Calories</span><span class="font-bold">{{ number_format($nutrition['calories']) }}</span></li>
+                            <li class="flex justify-between"><span>Protein</span><span class="font-bold">{{ $nutrition['protein'] }}g</span></li>
+                            <li class="flex justify-between"><span>Carbs</span><span class="font-bold">{{ $nutrition['carbs'] }}g</span></li>
+                            <li class="flex justify-between"><span>Fat</span><span class="font-bold">{{ $nutrition['fat'] }}g</span></li>
+                        </ul>
+                        <p class="font-chip text-[10px] uppercase tracking-wider text-ink/60 mt-3">
+                            ≈ {{ $plannedMeals ? number_format($nutrition['calories'] / $plannedMeals) : 0 }} cal / meal avg
+                        </p>
+                    @else
+                        <p class="font-doodle text-base text-ink/70 leading-snug">no meals planned yet — drop recipes into the <a href="{{ url('/planner') }}" class="underline">planner</a> to see totals</p>
+                    @endif
                 </div>
             </div>
 
-            {{-- Recent favorites --}}
-            @if($recentFavorites->isNotEmpty())
-                <section class="mt-16">
-                    <h2 class="font-display font-black text-3xl text-wine mb-2">Your recent favorites</h2>
-                    <x-squiggle-underline color="tomato" />
-                    <div class="grid sm:grid-cols-3 gap-6 mt-6">
-                        @foreach($recentFavorites as $i => $r)
-                            <x-recipe-card :recipe="$r" :tilt="['-1','0','1'][$i] ?? '0'" />
-                        @endforeach
-                    </div>
-                </section>
-            @endif
-
-            {{-- AI Chat --}}
+            {{-- AI Chat (moved above favorites per feedback) --}}
             <section class="mt-16 max-w-3xl mx-auto" x-data="aiChat()">
                 <div class="text-center mb-6">
                     <p class="font-doodle text-2xl text-tomato">stuck on what to make?</p>
@@ -158,6 +158,19 @@
                     </template>
                 </div>
             </section>
+
+            {{-- Recent favorites (moved below AI chat per feedback) --}}
+            @if($recentFavorites->isNotEmpty())
+                <section class="mt-16">
+                    <h2 class="font-display font-black text-3xl text-wine mb-2">Your recent favorites</h2>
+                    <x-squiggle-underline color="tomato" />
+                    <div class="grid sm:grid-cols-3 gap-6 mt-6">
+                        @foreach($recentFavorites as $i => $r)
+                            <x-recipe-card :recipe="$r" :tilt="['-1','0','1'][$i] ?? '0'" />
+                        @endforeach
+                    </div>
+                </section>
+            @endif
         </div>
     </main>
 

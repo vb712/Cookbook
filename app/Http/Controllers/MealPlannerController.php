@@ -36,12 +36,18 @@ class MealPlannerController extends Controller
             ])
             ->values();
 
-        $recipes = Recipe::query()
+        // Take up to 10 recipes per cuisine — diverse library instead of 48 random
+        $allRecipes = Recipe::query()
             ->select('id', 'title', 'slug', 'image', 'cuisine', 'cook_time')
-            ->when($user->favorite_cuisine, fn($q) => $q->orderByRaw("cuisine = ? DESC", [$user->favorite_cuisine]))
-            ->inRandomOrder()
-            ->take(48)
-            ->get()
+            ->orderBy('cuisine')
+            ->orderBy('title')
+            ->get();
+
+        $recipes = $allRecipes
+            ->groupBy('cuisine')
+            ->map(fn($group) => $group->take(10))
+            ->flatten(1)
+            ->values()
             ->map(fn($r) => [
                 'id'      => $r->id,
                 'title'   => $r->title,
@@ -50,11 +56,14 @@ class MealPlannerController extends Controller
                 'cuisine' => $r->cuisine,
             ]);
 
+        $cuisines = $allRecipes->pluck('cuisine')->unique()->sort()->values();
+
         return view('planner', [
-            'plan'    => $plan,
-            'items'   => $items,
-            'recipes' => $recipes,
-            'week'    => $weekStart,
+            'plan'     => $plan,
+            'items'    => $items,
+            'recipes'  => $recipes,
+            'cuisines' => $cuisines,
+            'week'     => $weekStart,
         ]);
     }
 

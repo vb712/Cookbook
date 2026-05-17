@@ -53,12 +53,23 @@
                                         class="mt-2 p-2 border-2 border-dashed rounded-lg min-h-[68px] transition-colors">
                                         <p class="font-chip text-[9px] uppercase tracking-wider text-espresso/60">{{ $meal }}</p>
                                         <template x-if="slot({{ $di }}, '{{ $meal }}')">
-                                            <div class="mt-1 flex items-start gap-2 group">
-                                                <a :href="'/recipes/' + slot({{ $di }}, '{{ $meal }}').slug" class="flex-1">
-                                                    <p class="text-xs font-medium leading-tight line-clamp-2 text-ink hover:text-tomato" x-text="slot({{ $di }}, '{{ $meal }}').title"></p>
+                                            <div class="mt-1.5 group relative">
+                                                <a :href="'/recipes/' + slot({{ $di }}, '{{ $meal }}').slug"
+                                                   class="block bg-cream border-2 border-ink rounded-md overflow-hidden shadow-paper-sm hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-paper transition-all">
+                                                    <template x-if="slot({{ $di }}, '{{ $meal }}').image">
+                                                        <img :src="slot({{ $di }}, '{{ $meal }}').image" alt=""
+                                                             class="w-full aspect-[3/2] object-cover" loading="lazy">
+                                                    </template>
+                                                    <template x-if="!slot({{ $di }}, '{{ $meal }}').image">
+                                                        <div class="w-full aspect-[3/2] bg-mustard/40 flex items-center justify-center">
+                                                            <img src="/img/icons/doodle/pot.svg" alt="" class="w-6 h-6 opacity-60" aria-hidden="true">
+                                                        </div>
+                                                    </template>
+                                                    <p class="px-1.5 py-1 text-[11px] font-medium leading-tight line-clamp-2 text-ink" x-text="slot({{ $di }}, '{{ $meal }}').title"></p>
                                                 </a>
                                                 <button @click="remove({{ $di }}, '{{ $meal }}')"
-                                                        class="text-espresso/50 hover:text-tomato opacity-0 group-hover:opacity-100 transition-opacity text-sm leading-none">×</button>
+                                                        title="Remove"
+                                                        class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-wine text-cream text-xs font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow">×</button>
                                             </div>
                                         </template>
                                         <template x-if="!slot({{ $di }}, '{{ $meal }}')">
@@ -83,21 +94,54 @@
                             <img src="/img/icons/doodle/search.svg" alt="" class="w-6 h-6" aria-hidden="true">
                             <h2 class="font-display font-bold text-lg">Recipe library</h2>
                         </div>
-                        <input type="text" x-model="filter" placeholder="search…"
+
+                        <input type="text" x-model="filter" placeholder="search by name…"
                                class="w-full bg-cream border-2 border-ink rounded-full px-4 py-2 text-sm placeholder:text-espresso/40 focus:border-tomato focus:outline-none">
 
-                        <div class="mt-4 max-h-[60vh] overflow-y-auto space-y-2 pr-1">
+                        {{-- Cuisine chip filter --}}
+                        <div class="mt-3">
+                            <p class="font-chip text-[9px] uppercase tracking-wider text-espresso/60 mb-1.5">Cuisine</p>
+                            <div class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1">
+                                <button type="button"
+                                        @click="activeCuisine = null"
+                                        :class="!activeCuisine ? 'bg-wine text-cream border-cocoa' : 'bg-cream text-ink border-ink hover:bg-mustard/40'"
+                                        class="px-2.5 py-1 rounded-lg border-2 font-chip text-[10px] font-bold uppercase tracking-[0.06em] transition-colors">
+                                    All
+                                </button>
+                                @foreach($cuisines as $c)
+                                    <button type="button"
+                                            @click="activeCuisine = '{{ $c }}'"
+                                            :class="activeCuisine === '{{ $c }}' ? 'bg-wine text-cream border-cocoa' : 'bg-cream text-ink border-ink hover:bg-mustard/40'"
+                                            class="px-2.5 py-1 rounded-lg border-2 font-chip text-[10px] font-bold uppercase tracking-[0.06em] transition-colors">
+                                        {{ $c }}
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <p class="font-chip text-[10px] uppercase tracking-wider text-espresso/60 mt-3 mb-1">
+                            <span x-text="filteredRecipes().length"></span> recipe(s)<span x-show="activeCuisine"> · <span x-text="activeCuisine"></span></span>
+                        </p>
+
+                        <div class="mt-1 max-h-[55vh] overflow-y-auto space-y-2 pr-1">
                             <template x-for="r in filteredRecipes()" :key="r.id">
                                 <div draggable="true"
                                      @dragstart="dragging = r"
                                      @dragend="dragging = null"
-                                     class="p-2 bg-cream border-2 border-ink rounded-lg cursor-grab active:cursor-grabbing flex items-center gap-2 hover:bg-mustard/40 transition-colors">
-                                    <template x-if="r.image">
-                                        <img :src="r.image" alt="" class="w-10 h-10 rounded object-cover" aria-hidden="true">
-                                    </template>
-                                    <div class="flex-1 min-w-0">
-                                        <p class="text-xs font-medium line-clamp-1" x-text="r.title"></p>
-                                        <p class="font-chip text-[9px] uppercase tracking-wider text-espresso/60" x-text="r.cuisine"></p>
+                                     class="bg-cream border-2 border-ink rounded-lg cursor-grab active:cursor-grabbing overflow-hidden shadow-paper-sm hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-paper transition-all">
+                                    <div class="flex items-center gap-2 p-1.5">
+                                        <template x-if="r.image">
+                                            <img :src="r.image" alt="" class="w-12 h-12 rounded object-cover border border-ink/20" aria-hidden="true">
+                                        </template>
+                                        <template x-if="!r.image">
+                                            <div class="w-12 h-12 rounded bg-mustard/40 flex items-center justify-center">
+                                                <img src="/img/icons/doodle/pot.svg" alt="" class="w-5 h-5 opacity-60" aria-hidden="true">
+                                            </div>
+                                        </template>
+                                        <div class="flex-1 min-w-0">
+                                            <p class="text-xs font-medium line-clamp-1" x-text="r.title"></p>
+                                            <p class="font-chip text-[9px] uppercase tracking-wider text-espresso/60" x-text="r.cuisine"></p>
+                                        </div>
                                     </div>
                                 </div>
                             </template>
@@ -124,12 +168,16 @@
                 dragging: null,
                 dragOver: null,
                 filter: '',
+                activeCuisine: null,
                 toast: '',
                 aiLoading: false,
                 filteredRecipes() {
                     const q = this.filter.trim().toLowerCase();
-                    if (!q) return this.recipes;
-                    return this.recipes.filter(r => r.title.toLowerCase().includes(q) || (r.cuisine || '').toLowerCase().includes(q));
+                    return this.recipes.filter(r => {
+                        if (this.activeCuisine && r.cuisine !== this.activeCuisine) return false;
+                        if (!q) return true;
+                        return r.title.toLowerCase().includes(q) || (r.cuisine || '').toLowerCase().includes(q);
+                    });
                 },
                 slot(day, meal) {
                     return this.items.find(i => i.day === day && i.meal === meal)?.recipe ?? null;

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Recipe;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
@@ -12,23 +13,40 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
 
-        $favCount = $user->favorites()->count();
-        $planCount = $user->mealPlans()->count();
+        $favCount        = $user->favorites()->count();
+        $planCount       = $user->mealPlans()->count();
         $recentFavorites = $user->favorites()->latest('favorites.created_at')->take(3)->get();
+
         $recommended = Recipe::query()
             ->when($user->favorite_cuisine, fn($q) => $q->where('cuisine', $user->favorite_cuisine))
             ->inRandomOrder()
             ->first()
             ?? Recipe::inRandomOrder()->first();
 
-        // Mock weekly nutrition totals (would come from completed meal plan items in production)
-        $nutrition = [
-            'calories' => $favCount * 420,
-            'protein'  => $favCount * 22,
-            'carbs'    => $favCount * 48,
-            'fat'      => $favCount * 14,
-        ];
+        // Actual weekly nutrition: sum of all planned meals for the current week
+        $weekStart = Carbon::now()->startOfWeek()->toDateString();
+        $weeklyPlan = $user->mealPlans()->where('week_start', $weekStart)->first();
 
-        return view('dashboard', compact('user', 'favCount', 'planCount', 'recentFavorites', 'recommended', 'nutrition'));
+        $nutrition       = ['calories' => 0, 'protein' => 0, 'carbs' => 0, 'fat' => 0];
+        $plannedMeals    = 0;
+        $hasWeeklyPlan   = false;
+
+        if ($weeklyPlan) {
+            $items = $weeklyPlan->items()->with('recipe:id,calories,protein,carbs,fat')->get();
+            $plannedMeals = $items->count();
+            $hasWeeklyPlan = $plannedMeals > 0;
+            foreach ($items as $item) {
+                if (!$item->recipe) continue;
+                $nutrition['calories'] += $item->recipe->calories;
+                $nutrition['protein']  += $item->recipe->protein;
+                $nutrition['carbs']    += $item->recipe->carbs;
+                $nutrition['fat']      += $item->recipe->fat;
+            }
+        }
+
+        return view('dashboard', compact(
+            'user', 'favCount', 'planCount', 'recentFavorites', 'recommended',
+            'nutrition', 'plannedMeals', 'hasWeeklyPlan'
+        ));
     }
 }

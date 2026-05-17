@@ -11,7 +11,7 @@
     $calories    = $recipe?->calories    ?? null;
     $cuisine     = $recipe?->cuisine     ?? null;
     $description = $recipe?->description ?? null;
-    $url         = $href ?? ($recipe ? url('/recipe/'.$recipe->slug) : '#');
+    $url         = $href ?? ($recipe ? url('/recipes/'.$recipe->slug) : '#');
 @endphp
 
 <article {{ $attributes->merge(['class' => 'group relative bg-ivory border-[1.5px] border-ink rounded-2xl shadow-paper hover:shadow-paper-lg hover:-translate-x-[2px] hover:-translate-y-[2px] transition-all duration-200 ease-bounce-soft overflow-hidden block']) }}

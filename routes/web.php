@@ -1,21 +1,39 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExploreController;
+use App\Http\Controllers\FavoritesController;
+use App\Http\Controllers\LandingController;
+use App\Http\Controllers\MealPlannerController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\ShoppingListController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
+// Public
+Route::get('/',                  LandingController::class)->name('landing');
+Route::get('/explore',           ExploreController::class)->name('explore');
+Route::get('/recipes/{recipe}', [RecipeController::class, 'show'])->name('recipes.show');
 Route::view('/styleguide', 'styleguide')->name('styleguide');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
+// Authenticated
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
+
+    Route::post('/recipes/{recipe}/favorite', [RecipeController::class, 'toggleFavorite'])->name('recipes.favorite');
+
+    Route::get('/planner',         [MealPlannerController::class, 'index'])->name('planner');
+    Route::post('/planner/place',  [MealPlannerController::class, 'place'])->name('planner.place');
+    Route::post('/planner/remove', [MealPlannerController::class, 'remove'])->name('planner.remove');
+
+    Route::get('/favorites', FavoritesController::class)->name('favorites');
+
+    Route::get('/shopping-list',                            [ShoppingListController::class, 'index'])->name('shopping-list');
+    Route::post('/shopping-list/generate',                  [ShoppingListController::class, 'generate'])->name('shopping-list.generate');
+    Route::post('/shopping-list/items/{item}/toggle',       [ShoppingListController::class, 'toggle'])->name('shopping-list.toggle');
+
+    Route::get('/profile',    [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile',  [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 

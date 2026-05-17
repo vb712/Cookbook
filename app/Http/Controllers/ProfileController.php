@@ -26,7 +26,14 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $data = $request->validated();
+
+        // Convert "peanuts, shellfish" string into a JSON array
+        if (isset($data['allergies'])) {
+            $data['allergies'] = array_values(array_filter(array_map('trim', explode(',', $data['allergies']))));
+        }
+
+        $request->user()->fill($data);
 
         if ($request->user()->isDirty('email')) {
             $request->user()->email_verified_at = null;

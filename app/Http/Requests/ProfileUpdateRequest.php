@@ -10,15 +10,14 @@ use Illuminate\Validation\Rule;
 class ProfileUpdateRequest extends FormRequest
 {
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
+            'name'  => ['sometimes', 'required', 'string', 'max:255'],
             'email' => [
+                'sometimes',
                 'required',
                 'string',
                 'lowercase',
@@ -26,6 +25,9 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
+            'dietary_preference' => ['sometimes', 'nullable', 'string', 'max:50'],
+            'favorite_cuisine'   => ['sometimes', 'nullable', 'string', 'max:100'],
+            'allergies'          => ['sometimes', 'nullable', 'string', 'max:500'],
         ];
     }
 }

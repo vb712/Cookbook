@@ -17,6 +17,9 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('dietary_preference')->nullable();
+            $table->string('favorite_cuisine')->nullable();
+            $table->json('allergies')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

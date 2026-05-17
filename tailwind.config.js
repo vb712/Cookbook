@@ -8,6 +8,11 @@ export default {
         './resources/views/**/*.blade.php',
         './resources/js/**/*.js',
     ],
+    safelist: [
+        // Dynamic palette classes used in styleguide + components
+        { pattern: /^(bg|text|border)-(cream|ivory|ink|espresso|wine|tomato|burnt|mustard|sage|olive|rose|cocoa)$/ },
+        { pattern: /^(bg|text|border)-(cream|ivory|ink|espresso|wine|tomato|burnt|mustard|sage|olive|rose|cocoa)\/(10|20|30|40|50|60|70|80|90)$/ },
+    ],
     theme: {
         extend: {
             colors: {

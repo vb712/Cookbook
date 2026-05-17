@@ -41,13 +41,13 @@
             </div>
 
             <div class="lg:col-span-5 flex justify-center lg:justify-end">
-                <div class="relative lg:-mt-6 lg:translate-x-6">
+                <div class="relative lg:-mt-10 lg:translate-x-10">
                     <img src="/img/illustrations/Gemini_Generated_Image_4tkugf4tkugf4tku.png"
                          alt="Vintage pantry illustration with flour, eggs, sugar, and herbs"
-                         class="w-full max-w-md lg:max-w-xl rounded-2xl border-2 border-cream/30 shadow-paper-lg"
+                         class="w-full max-w-md lg:max-w-2xl rounded-2xl border-2 border-cream/30 shadow-paper-lg"
                          style="transform: rotate(2deg);">
                     <img src="/img/doodles/squiggles/arrow-doodle.svg" alt=""
-                         class="absolute -bottom-12 -left-12 w-32 invert opacity-50 hidden lg:block" aria-hidden="true">
+                         class="absolute -bottom-16 -left-20 w-56 invert opacity-60 hidden lg:block" aria-hidden="true">
                 </div>
             </div>
         </div>

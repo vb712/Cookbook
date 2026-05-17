@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 140" preserveAspectRatio="none">
+  <rect width="1440" height="140" fill="#F5EBD8"/>
+  <path d="M0,70 C160,10 320,110 480,70 C640,30 800,130 960,70 C1120,10 1280,110 1440,70 L1440,140 L0,140 Z" fill="#4A2C1A" opacity="0.4"/>
+  <path d="M0,90 C180,40 360,130 540,90 C720,40 900,130 1080,90 C1260,40 1380,110 1440,90 L1440,140 L0,140 Z" fill="#4A2C1A"/>
+</svg>

@@ -1,0 +1,75 @@
+/* Fraunces — soft variant per DESIGN.md §3.1 */
+@font-face {
+    font-family: 'Fraunces';
+    font-weight: 400;
+    src: url('/fonts/fraunces/static/Fraunces_72pt_Soft-Regular.ttf') format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Fraunces';
+    font-weight: 700;
+    src: url('/fonts/fraunces/static/Fraunces_72pt_Soft-Bold.ttf') format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Fraunces';
+    font-weight: 900;
+    src: url('/fonts/fraunces/static/Fraunces_72pt_Soft-Black.ttf') format('truetype');
+    font-display: swap;
+}
+
+/* Caveat — doodle accent per DESIGN.md §3.2 */
+@font-face {
+    font-family: 'Caveat';
+    font-weight: 400;
+    src: url('/fonts/caveat/static/Caveat-Regular.ttf') format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Caveat';
+    font-weight: 700;
+    src: url('/fonts/caveat/static/Caveat-Bold.ttf') format('truetype');
+    font-display: swap;
+}
+
+/* Inter — body per DESIGN.md §3.3 */
+@font-face {
+    font-family: 'Inter';
+    font-weight: 400;
+    src: url('/fonts/inter/static/Inter_18pt-Regular.ttf') format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    font-weight: 500;
+    src: url('/fonts/inter/static/Inter_18pt-Medium.ttf') format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    font-weight: 600;
+    src: url('/fonts/inter/static/Inter_18pt-SemiBold.ttf') format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    font-weight: 700;
+    src: url('/fonts/inter/static/Inter_18pt-Bold.ttf') format('truetype');
+    font-display: swap;
+}
+
+/* Archivo — sticker chip per DESIGN.md §3.2 */
+@font-face {
+    font-family: 'Archivo';
+    font-weight: 700;
+    src: url('/fonts/archivo/static/Archivo-Bold.ttf') format('truetype');
+    font-display: swap;
+}
+
+/* Shadows Into Light Two — handwritten variation per DESIGN.md §3.2 */
+@font-face {
+    font-family: 'Shadows Into Light Two';
+    font-weight: 400;
+    src: url('/fonts/shadows-into-light-two/ShadowsIntoLightTwo-Regular.ttf') format('truetype');
+    font-display: swap;
+}

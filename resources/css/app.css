@@ -1,0 +1,35 @@
+@import './fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-cream text-ink font-sans antialiased;
+    }
+    h1, h2, h3 {
+        @apply font-display;
+    }
+}
+
+@layer components {
+    .paper-grain::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image: url('/img/textures/paper-grain.png');
+        background-size: 240px;
+        opacity: 0.06;
+        mix-blend-mode: multiply;
+        z-index: 0;
+    }
+}
+
+@layer utilities {
+    .animate-in {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+}

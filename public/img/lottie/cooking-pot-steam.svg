@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1F1A14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .steam { animation: rise 3s ease-out infinite; opacity: 0; transform-origin: center; }
+    .steam-1 { animation-delay: 0s; }
+    .steam-2 { animation-delay: 1s; }
+    .steam-3 { animation-delay: 2s; }
+    @keyframes rise {
+      0%   { opacity: 0; transform: translateY(0) scale(0.6); }
+      30%  { opacity: 0.9; }
+      100% { opacity: 0; transform: translateY(-50px) scale(1.2); }
+    }
+  </style>
+  <path class="steam steam-1" d="M80 70 C 78 60, 86 56, 84 46 C 82 36, 90 32, 88 22" stroke="#6A1B1A" stroke-width="3"/>
+  <path class="steam steam-2" d="M100 70 C 98 60, 106 56, 104 46 C 102 36, 110 32, 108 22" stroke="#6A1B1A" stroke-width="3"/>
+  <path class="steam steam-3" d="M120 70 C 118 60, 126 56, 124 46 C 122 36, 130 32, 128 22" stroke="#6A1B1A" stroke-width="3"/>
+  <path d="M30 90 L 170 90" stroke-width="4"/>
+  <path d="M40 90 L 50 170 C 50 178, 56 178, 64 178 L 136 178 C 144 178, 150 178, 150 170 L 160 90" stroke-width="4" fill="#E27849"/>
+  <path d="M20 86 L 50 86" stroke-width="4"/>
+  <path d="M150 86 L 180 86" stroke-width="4"/>
+</svg>

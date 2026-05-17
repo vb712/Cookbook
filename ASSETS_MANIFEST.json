@@ -1,0 +1,100 @@
+{
+  "summary": {
+    "total_files_logged": 197,
+    "fonts": 5,
+    "textures": 5,
+    "doodle_openmoji_food": 131,
+    "doodle_undraw": 6,
+    "doodle_squiggles": 5,
+    "doodle_opendoodles_folders": 5,
+    "dividers": 11,
+    "icons": 13,
+    "lottie_replacement_svgs": 3,
+    "recipes": 24
+  },
+  "fonts": [
+    { "family": "Fraunces", "weights": [100, 200, 300, 400, 500, 600, 700, 800, 900], "source": "Google Fonts (SIL OFL)", "self_hosted": true },
+    { "family": "Caveat", "weights": [400, 500, 600, 700], "source": "Google Fonts (SIL OFL)", "self_hosted": true },
+    { "family": "Inter", "weights": [100, 200, 300, 400, 500, 600, 700, 800, 900], "source": "Google Fonts (SIL OFL)", "self_hosted": true },
+    { "family": "Archivo", "weights": [100, 200, 300, 400, 500, 600, 700, 800, 900], "source": "Google Fonts (SIL OFL)", "self_hosted": true },
+    { "family": "Shadows Into Light Two", "weights": [400], "source": "Google Fonts (SIL OFL)", "self_hosted": true }
+  ],
+  "textures": [
+    { "file": "public/img/textures/kraft.jpg", "source": "https://texturelabs.org/textures/paper_209/", "license": "Texturelabs", "attribution_required": false, "needs_compression": true },
+    { "file": "public/img/textures/grain-paper-1.jpg", "source": "https://texturelabs.org/textures/paper_373/", "license": "Texturelabs", "attribution_required": false },
+    { "file": "public/img/textures/grain-paper-2.jpg", "source": "https://texturelabs.org/textures/paper_361/", "license": "Texturelabs", "attribution_required": false, "needs_compression": true },
+    { "file": "public/img/textures/paper-cream-1.jpg", "source": "https://unsplash.com/photos/1GuZ9y1qAT8", "license": "Unsplash", "attribution_required": false, "needs_compression": true },
+    { "file": "public/img/textures/paper-cream-2.jpg", "source": "https://unsplash.com/photos/ICLgWINOp_A", "license": "Unsplash", "attribution_required": false, "needs_compression": true }
+  ],
+  "doodles": [
+    { "folder": "public/img/doodles/opendoodles/", "source": "https://www.opendoodles.com", "license": "MIT", "attribution_required": false, "subfolders": ["Compositions", "Illustrations", "Source Files", "Templates", "Website Example"] },
+    { "folder": "public/img/doodles/openmoji-food/", "count": 131, "source": "https://openmoji.org/ (release 17.0.0)", "license": "CC BY-SA 4.0", "attribution_required": true, "attribution_text": "Emojis designed by OpenMoji — the open-source emoji and icon project. License: CC BY-SA 4.0" },
+    { "folder": "public/img/doodles/undraw/", "count": 6, "source": "https://undraw.co (mirror: github.com/cuuupid/undraw-illustrations)", "license": "unDraw License (free, no attribution)", "attribution_required": false, "recolored_from": "#6c63ff", "recolored_to": "#D14B3D" },
+    { "folder": "public/img/doodles/squiggles/", "count": 5, "source": "original", "license": "own work", "attribution_required": false }
+  ],
+  "dividers": [
+    { "file": "public/img/dividers/wave-wine-to-cream-1.svg", "colors": ["#6A1B1A", "#F5EBD8"], "source": "original" },
+    { "file": "public/img/dividers/wave-wine-to-cream-2.svg", "colors": ["#6A1B1A", "#F5EBD8"], "source": "original" },
+    { "file": "public/img/dividers/wave-wine-to-cream-3.svg", "colors": ["#6A1B1A", "#F5EBD8"], "source": "original" },
+    { "file": "public/img/dividers/wave-olive-to-cream-1.svg", "colors": ["#3F4A2A", "#F5EBD8"], "source": "original" },
+    { "file": "public/img/dividers/wave-olive-to-cream-2.svg", "colors": ["#3F4A2A", "#F5EBD8"], "source": "original" },
+    { "file": "public/img/dividers/wave-olive-to-cream-3.svg", "colors": ["#3F4A2A", "#F5EBD8"], "source": "original" },
+    { "file": "public/img/dividers/wave-cream-to-cocoa-1.svg", "colors": ["#F5EBD8", "#4A2C1A"], "source": "original" },
+    { "file": "public/img/dividers/wave-cream-to-cocoa-2.svg", "colors": ["#F5EBD8", "#4A2C1A"], "source": "original" },
+    { "file": "public/img/dividers/wave-cream-to-cocoa-3.svg", "colors": ["#F5EBD8", "#4A2C1A"], "source": "original" },
+    { "file": "public/img/dividers/blob-1.svg", "colors": ["#F5EBD8"], "source": "original" },
+    { "file": "public/img/dividers/blob-2.svg", "colors": ["#6A1B1A"], "source": "original" }
+  ],
+  "icons": [
+    { "file": "public/img/icons/doodle/heart.svg", "use": "favorite action" },
+    { "file": "public/img/icons/doodle/bookmark.svg", "use": "save / bookmark" },
+    { "file": "public/img/icons/doodle/timer.svg", "use": "cook time display" },
+    { "file": "public/img/icons/doodle/plus.svg", "use": "add to meal plan" },
+    { "file": "public/img/icons/doodle/check.svg", "use": "shopping list complete" },
+    { "file": "public/img/icons/doodle/spoon.svg", "use": "mealtime / cuisine tag" },
+    { "file": "public/img/icons/doodle/fork.svg", "use": "mealtime / cuisine tag" },
+    { "file": "public/img/icons/doodle/knife.svg", "use": "prep / chop indicator" },
+    { "file": "public/img/icons/doodle/pot.svg", "use": "cooking / recipe count" },
+    { "file": "public/img/icons/doodle/flame.svg", "use": "heat / spicy tag" },
+    { "file": "public/img/icons/doodle/leaf.svg", "use": "vegetarian tag" },
+    { "file": "public/img/icons/doodle/chili.svg", "use": "spicy tag" },
+    { "file": "public/img/icons/doodle/search.svg", "use": "search bar" }
+  ],
+  "lottie": [
+    { "file": "public/img/lottie/cooking-pot-steam.svg", "format": "animated SVG (CSS keyframes)", "duration": "3s loop", "use": "AI cooking suggestion card / hero", "source": "original", "note": "replaces Lottie - login wall avoided" },
+    { "file": "public/img/lottie/ingredients-float.svg", "format": "animated SVG (CSS keyframes)", "duration": "4s loop", "use": "empty states / decorative blocks", "source": "original" },
+    { "file": "public/img/lottie/checkmark-draw.svg", "format": "animated SVG (stroke-dasharray)", "duration": "1.5s one-shot", "use": "shopping list completion celebration", "source": "original" }
+  ],
+  "recipes": [
+    { "file": "public/img/recipes/pasta-1.jpg", "source": "TheMealDB - Pasta category" },
+    { "file": "public/img/recipes/pasta-2.jpg", "source": "TheMealDB - Pasta category" },
+    { "file": "public/img/recipes/pasta-3.jpg", "source": "TheMealDB - Pasta category" },
+    { "file": "public/img/recipes/breakfast-1.jpg", "source": "TheMealDB - Breakfast category" },
+    { "file": "public/img/recipes/breakfast-2.jpg", "source": "TheMealDB - Breakfast category" },
+    { "file": "public/img/recipes/breakfast-3.jpg", "source": "TheMealDB - Breakfast category" },
+    { "file": "public/img/recipes/dessert-1.jpg", "source": "TheMealDB - Dessert category" },
+    { "file": "public/img/recipes/dessert-2.jpg", "source": "TheMealDB - Dessert category" },
+    { "file": "public/img/recipes/dessert-3.jpg", "source": "TheMealDB - Dessert category" },
+    { "file": "public/img/recipes/salad-1.jpg", "source": "TheMealDB - salad search" },
+    { "file": "public/img/recipes/salad-2.jpg", "source": "TheMealDB - salad search" },
+    { "file": "public/img/recipes/salad-3.jpg", "source": "TheMealDB - salad search" },
+    { "file": "public/img/recipes/curry-1.jpg", "source": "TheMealDB - curry search" },
+    { "file": "public/img/recipes/curry-2.jpg", "source": "TheMealDB - curry search" },
+    { "file": "public/img/recipes/curry-3.jpg", "source": "TheMealDB - curry search" },
+    { "file": "public/img/recipes/soup-1.jpg", "source": "TheMealDB - soup search" },
+    { "file": "public/img/recipes/soup-2.jpg", "source": "TheMealDB - soup search" },
+    { "file": "public/img/recipes/soup-3.jpg", "source": "TheMealDB - soup search" },
+    { "file": "public/img/recipes/pizza-1.jpg", "source": "TheMealDB - pizza search" },
+    { "file": "public/img/recipes/pizza-2.jpg", "source": "TheMealDB - pizza search" },
+    { "file": "public/img/recipes/pizza-3.jpg", "source": "TheMealDB - pizza search" },
+    { "file": "public/img/recipes/mexican-1.jpg", "source": "TheMealDB - Mexican area" },
+    { "file": "public/img/recipes/mexican-2.jpg", "source": "TheMealDB - Mexican area" },
+    { "file": "public/img/recipes/mexican-3.jpg", "source": "TheMealDB - Mexican area" }
+  ],
+  "illustrations": [],
+  "to_generate": [
+    { "file": "public/img/illustrations/hero-bottles.png", "tool": "Gemini Imagen or Midjourney", "see": "CREDITS.md To-Generate section" },
+    { "file": "public/img/illustrations/community-collage.png", "tool": "Gemini Imagen or Midjourney", "see": "CREDITS.md To-Generate section" },
+    { "file": "public/img/illustrations/ai-mascot.png", "tool": "Gemini Imagen or Midjourney", "see": "CREDITS.md To-Generate section" }
+  ]
+}

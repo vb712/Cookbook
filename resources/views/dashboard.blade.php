@@ -73,7 +73,7 @@
                     </div>
                 </div>
 
-                {{-- MEDIUM: meal plan preview --}}
+                {{-- MEDIUM: meal plan preview (compact, same as original layout) --}}
                 <div class="bg-sage text-cream rounded-2xl border-2 border-ink shadow-paper-sm p-5 flex flex-col justify-between">
                     <div>
                         <img src="/img/icons/doodle/calendar.svg" alt="" class="w-8 h-8 invert" aria-hidden="true">
@@ -81,38 +81,16 @@
                         <p class="text-sm text-cream/80 mt-1">
                             @if($hasWeeklyPlan)
                                 {{ $plannedMeals }} {{ Str::plural('meal', $plannedMeals) }} planned
-                                @if($cuisineBreakdown->count())
-                                    · {{ $cuisineBreakdown->count() }} {{ Str::plural('cuisine', $cuisineBreakdown->count()) }}
-                                @endif
                             @else
                                 no meals planned yet
                             @endif
                         </p>
                     </div>
-
-                    @if($hasWeeklyPlan)
-                        {{-- Cuisine breakdown bars (replaces the static day grid) --}}
-                        <div class="mt-4 space-y-2">
-                            @foreach($cuisineBreakdown as $cuisine => $stat)
-                                <div>
-                                    <div class="flex items-baseline justify-between text-xs leading-none mb-1">
-                                        <span class="font-medium truncate pr-2">{{ $cuisine }}</span>
-                                        <span class="font-display font-bold text-mustard text-sm shrink-0">{{ $stat['percentage'] }}%</span>
-                                    </div>
-                                    <div class="h-1.5 bg-cream/20 rounded-full overflow-hidden">
-                                        <div class="h-full bg-mustard rounded-full" style="width: {{ $stat['percentage'] }}%"></div>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    @else
-                        <div class="grid grid-cols-7 gap-1 mt-4">
-                            @foreach(['M','T','W','T','F','S','S'] as $d)
-                                <div class="aspect-square rounded bg-cream/20 flex items-center justify-center text-xs font-bold">{{ $d }}</div>
-                            @endforeach
-                        </div>
-                    @endif
-
+                    <div class="grid grid-cols-7 gap-1 mt-4">
+                        @foreach(['M','T','W','T','F','S','S'] as $d)
+                            <div class="aspect-square rounded bg-cream/20 flex items-center justify-center text-xs font-bold">{{ $d }}</div>
+                        @endforeach
+                    </div>
                     <a href="{{ url('/planner') }}" class="mt-4 font-chip text-xs uppercase tracking-wider underline">Open planner →</a>
                 </div>
 
@@ -126,10 +104,40 @@
                 </div>
 
                 {{-- AI tip sticky --}}
-                <div class="md:col-span-2 flex justify-center md:justify-start">
+                <div class="flex justify-center md:justify-start">
                     <x-sticky-note color="mustard" tilt="-2">
                         Pro tip from CookBook AI: salt your pasta water until it tastes like the sea — it's the only chance to season the pasta itself.
                     </x-sticky-note>
+                </div>
+
+                {{-- SMALL: top cuisines (center column) --}}
+                <div class="bg-olive text-cream rounded-2xl border-2 border-ink shadow-paper-sm p-5 flex flex-col">
+                    <div class="flex items-center gap-2 mb-3">
+                        <img src="/img/icons/doodle/spoon.svg" alt="" class="w-7 h-7 invert" aria-hidden="true">
+                        <h3 class="font-display font-bold text-lg">Top cuisines</h3>
+                    </div>
+                    @if($hasWeeklyPlan && $cuisineBreakdown->count())
+                        <div class="space-y-2 flex-1">
+                            @foreach($cuisineBreakdown->take(3) as $cuisine => $stat)
+                                <div>
+                                    <div class="flex items-baseline justify-between text-xs leading-none mb-1">
+                                        <span class="font-medium truncate pr-2">{{ $cuisine }}</span>
+                                        <span class="font-display font-bold text-mustard text-sm shrink-0">{{ $stat['percentage'] }}%</span>
+                                    </div>
+                                    <div class="h-1.5 bg-cream/20 rounded-full overflow-hidden">
+                                        <div class="h-full bg-mustard rounded-full" style="width: {{ $stat['percentage'] }}%"></div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                        <p class="font-chip text-[10px] uppercase tracking-wider text-cream/60 mt-3">
+                            top {{ min(3, $cuisineBreakdown->count()) }} of {{ $cuisineBreakdown->count() }} planned
+                        </p>
+                    @else
+                        <p class="font-doodle text-base text-cream/70 leading-snug flex-1">
+                            plan some meals to see your cuisine mix
+                        </p>
+                    @endif
                 </div>
 
                 {{-- Nutrition --}}

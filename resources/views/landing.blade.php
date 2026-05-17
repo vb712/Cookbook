@@ -18,7 +18,7 @@
         <div class="relative max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7 text-center lg:text-left">
                 <p class="font-doodle text-3xl text-mustard mb-2">welcome to the new way to cook</p>
-                <h1 class="font-display font-black text-[14vw] sm:text-[10vw] lg:text-[8.5vw] leading-[0.85] tracking-tight">
+                <h1 class="font-display font-black text-[14vw] sm:text-[10vw] lg:text-[5.5vw] leading-[0.9] tracking-tight">
                     COOK<br>
                     <span class="text-mustard">BETTER.</span><br>
                     PLAN<br>
@@ -40,11 +40,11 @@
                 </div>
             </div>
 
-            <div class="lg:col-span-5 flex justify-center">
-                <div class="relative">
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                <div class="relative lg:-mt-6 lg:translate-x-6">
                     <img src="/img/illustrations/Gemini_Generated_Image_4tkugf4tkugf4tku.png"
                          alt="Vintage pantry illustration with flour, eggs, sugar, and herbs"
-                         class="w-full max-w-md rounded-2xl border-2 border-cream/30 shadow-paper-lg"
+                         class="w-full max-w-md lg:max-w-xl rounded-2xl border-2 border-cream/30 shadow-paper-lg"
                          style="transform: rotate(2deg);">
                     <img src="/img/doodles/squiggles/arrow-doodle.svg" alt=""
                          class="absolute -bottom-12 -left-12 w-32 invert opacity-50 hidden lg:block" aria-hidden="true">

@@ -12,7 +12,7 @@
     <x-floating-nav />
 
     {{-- HERO --}}
-    <section class="relative bg-wine text-cream pt-24 lg:pt-20 pb-12 overflow-hidden">
+    <section class="relative bg-wine text-cream pt-28 pb-12 overflow-hidden">
         <div class="absolute inset-0 bg-doodles opacity-[0.05] pointer-events-none"></div>
 
         <div class="relative max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-8 items-center">

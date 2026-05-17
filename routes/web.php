@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AiController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExploreController;
 use App\Http\Controllers\FavoritesController;
@@ -35,6 +36,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile',    [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile',  [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // AI endpoints
+    Route::prefix('ai')->group(function () {
+        Route::post('/generate-recipe', [AiController::class, 'generateRecipe'])->name('ai.recipe');
+        Route::post('/substitute',      [AiController::class, 'substitute'])->name('ai.substitute');
+        Route::post('/meal-plan',       [AiController::class, 'mealPlan'])->name('ai.meal-plan');
+        Route::post('/chat',            [AiController::class, 'chat'])->name('ai.chat');
+    });
 });
 
 require __DIR__.'/auth.php';
